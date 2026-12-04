@@ -311,6 +311,9 @@
     items.forEach(function (it) {
       if (it.el.getBoundingClientRect().top <= 110) current = it;
     });
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = items[items.length - 1];
+    }
     links.forEach(function (a) { a.classList.remove('active'); });
     if (current) current.link.classList.add('active');
   }
